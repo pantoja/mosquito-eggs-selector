@@ -78,7 +78,8 @@ def filter_masks(masks, tile_w=TILE_W, tile_h=TILE_H,
         if w > MAX_EGG_DIM or h > MAX_EGG_DIM:
             continue
 
-        # Reject if the box occupies too large a fraction of the tile.
+        # This check is redundant at standard tile sizes (0.15 × 490 = 73.5 px >> MAX_EGG_DIM),
+        # but provides a useful safety net if tiles are ever resized below ~167 px.
         if w > max_box_fraction * tile_w or h > max_box_fraction * tile_h:
             continue
 
@@ -119,6 +120,8 @@ def draw_and_save(image_path, boxes):
     img = cv2.imread(image_path)
     if img is None:
         raise FileNotFoundError(f"cv2.imread could not read: {image_path}")
+    if not boxes:
+        return
     h, w = img.shape[:2]
     for cx, cy, bw, bh in boxes:
         x1 = int((cx - bw / 2) * w)
@@ -129,7 +132,9 @@ def draw_and_save(image_path, boxes):
     drawn_dir = Path(image_path).parent / "drawn eggs"
     drawn_dir.mkdir(exist_ok=True)
     out_path = drawn_dir / f"{Path(image_path).stem}_labeled.jpg"
-    cv2.imwrite(str(out_path), img)
+    success = cv2.imwrite(str(out_path), img)
+    if not success:
+        print(f"  Warning: could not write visualization to {out_path}")
 
 
 def save_masks_png(image_path, masks):
@@ -186,6 +191,8 @@ def build_generator(sam, points_per_side=POINTS_PER_SIDE,
     min_area: minimum mask area in pixels, applied internally by SAM before
         our own filter_masks step runs.
     """
+    # segment_anything is a required dependency alongside micro_sam.
+    # Install with: pip install segment-anything
     from segment_anything import SamAutomaticMaskGenerator
     return SamAutomaticMaskGenerator(
         sam,
