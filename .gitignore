@@ -1,0 +1,53 @@
+# Virtual environment
+venv/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+.env.local
+
+# Images folders
+labeled\ dataset/
+counted\ dataset/
+
+micro-sam/
+
+# Pipeline outputs
+counted\ dataset/sliced/
+counted\ dataset/**/*_labeled.jpg
+counted\ dataset/**/*.txt
+**/_autodistill_output/
