@@ -215,6 +215,7 @@ def label_folder(folder, model_type="vit_b", checkpoint_path=None,
 
     images = sorted(
         img for img in folder.glob("*.jpg")
+        # Skip visualization outputs (_labeled.jpg) that may exist in the same folder.
         if not img.stem.endswith("_labeled")
     )
     print(f"Processing {len(images)} tile(s) in '{folder}'...")

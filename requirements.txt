@@ -1,0 +1,10 @@
+autodistill
+autodistill-grounding-dino
+supervision
+Pillow
+opencv-python
+transformers<5.0.0
+anthropic
+# micro_sam pipeline (replaces autodistill for egg labeling)
+micro-sam
+segment-anything
